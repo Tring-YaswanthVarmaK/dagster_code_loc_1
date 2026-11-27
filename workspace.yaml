@@ -2,8 +2,12 @@ load_from:
   - python_file:
       relative_path: src/code_loc_1/definitions.py
       location_name: code_loc_1
-      executable_path: .venv/Scripts/python.exe
-  - python_file:
-      relative_path: ../code_loc_2/src/code_loc_2/definitions.py
+      # executable_path: .venv/Scripts/python.exe
+  # - python_file:
+  #     relative_path: ../code_loc_2/src/code_loc_2/definitions.py
+  #     location_name: code_loc_2
+  #     executable_path: ../code_loc_2/.venv/Scripts/python.exe
+  - grpc_server:
+      host: code_loc_2
+      port: 3001
       location_name: code_loc_2
-      executable_path: ../code_loc_2/.venv/Scripts/python.exe

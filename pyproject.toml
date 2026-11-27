@@ -4,13 +4,14 @@ requires-python = ">=3.11,<3.15"
 version = "0.1.0"
 dependencies = [
     "dagster==1.13.31",
+    "dagster-docker>=0.29.31",
     "dagster-postgres>=0.29.31",
+    "dagster-webserver>=1.13.31",
 ]
 
 [dependency-groups]
 dev = [
     "dagster-dg-cli",
-    "dagster-webserver",
 ]
 
 [build-system]

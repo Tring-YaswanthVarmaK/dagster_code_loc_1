@@ -1,0 +1,32 @@
+services:
+  code_loc_1_control:
+    build:
+      context: .
+    image: code-loc-1:latest
+    container_name: code_loc_1_dag
+    ports:
+      - "3000:3000"
+    environment:
+      DAGSTER_HOME: /opt/dagster/dagster_home
+      DAGSTER_CURRENT_IMAGE: code-loc-1:latest
+    volumes:
+      - ./.dagster:/opt/dagster/dagster_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - code_loc_2
+    networks:
+      - dagster_network
+
+  code_loc_2:
+    build:
+      context: ../code_loc_2
+    image: code-loc-2:latest
+    container_name: code_loc_2_dag
+    environment:
+      DAGSTER_CURRENT_IMAGE: code-loc-2:latest
+    networks:
+      - dagster_network
+
+networks:
+  dagster_network:
+    name: dagster_network
